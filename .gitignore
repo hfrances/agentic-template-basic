@@ -1,0 +1,11 @@
+# Entorno y secretos (NUNCA subir a Git)
+.env
+.env.local
+.env.*.local
+
+# Sistema, logs y archivos temporales
+.DS_Store
+Thumbs.db
+*.log
+
+# Añadir exclusiones propias del stack en I001-scaffold-and-guardrails
