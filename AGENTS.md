@@ -5,7 +5,7 @@ Este repositorio contiene **{{PROJECT_NAME}}** — {{PROJECT_ONE_LINER}}.
 Cualquier agente de IA o desarrollador que opere sobre este código debe cumplir estrictamente estas reglas.
 
 ## 0. Autoinicio de Plantilla (Eliminar tras inicializar)
-> **Activación automática:** Si existe [`.agents/skills/project-bootstrap/SKILL.md`](.agents/skills/project-bootstrap/SKILL.md) o este archivo aún contiene `{{PROJECT_NAME}}`, **detente antes de escribir código de producto**, lee esa skill y ejecuta su protocolo completo. Al terminar, borra `.agents/skills/project-bootstrap/`, esta sección `0` y la marca `TEMPLATE_UNINITIALIZED`.
+> **Activación automática:** Si existe [`.agents/skills/project-bootstrap/SKILL.md`](.agents/skills/project-bootstrap/SKILL.md) o este archivo aún contiene `{{PROJECT_NAME}}`, **detente antes de escribir código de producto**, lee esa skill y ejecuta su protocolo completo. Al terminar, borra `.agents/skills/project-bootstrap/`, su puntero `.claude/skills/project-bootstrap/`, esta sección `0` y la marca `TEMPLATE_UNINITIALIZED`.
 
 ---
 

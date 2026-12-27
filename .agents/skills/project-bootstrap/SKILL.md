@@ -69,6 +69,6 @@ Sugiere únicamente skills que aporten valor real al stack elegido y **pregunta 
 
 ### 6. Autolimpieza y cierre de Fase A
 1. **Elimina el bloque de disparador de autoinicio** (sección `0` y la marca `TEMPLATE_UNINITIALIZED`) de `AGENTS.md`.
-2. **Borra por completo la carpeta `.agents/skills/project-bootstrap/`** para que no vuelva a activarse ni consuma contexto en sesiones futuras.
+2. **Borra por completo las carpetas `.agents/skills/project-bootstrap/` y `.claude/skills/project-bootstrap/`** (su puntero para Claude Code) para que no vuelva a activarse ni consuma contexto en sesiones futuras.
 3. Verifica que no quedan marcadores `{{...}}` sin sustituir en `AGENTS.md`, `README.md` ni `docs/`.
 4. Propón al usuario realizar el commit base en `{{MAIN_BRANCH}}`, crear la rama `development` y arrancar `feature/I001-scaffold-and-guardrails`.

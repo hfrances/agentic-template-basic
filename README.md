@@ -55,6 +55,8 @@ Reglas obligatorias para humanos y agentes de IA:
 
 ### 2. Skills reutilizables (`.agents/skills/`)
 
+Claude Code solo descubre skills en `.claude/skills/`, así que esa carpeta contiene un puntero por skill. El contenido se edita siempre en `.agents/skills/`; si añades, renombras o eliminas una skill, o cambias su `name` o `description`, actualiza también su puntero.
+
 | Skill | Propósito |
 | --- | --- |
 | [`project-bootstrap`](.agents/skills/project-bootstrap/SKILL.md) | Entrevista mínima, adaptación al stack elegido, creación de `I001` y autolimpieza tras inicializar. |
