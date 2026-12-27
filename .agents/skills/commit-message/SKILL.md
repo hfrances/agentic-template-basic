@@ -60,10 +60,20 @@ Usa siempre un asunto y un cuerpo estructurado con esta plantilla:
 - Incluye decisiones de compatibilidad, casos límite y manejo de errores cuando sean relevantes.
 - **Pruebas y verificación (opcional):** cierra con `Pruebas y verificación:` **solo cuando aporte valor al historial** (cambios de comportamiento, código ejecutable, pruebas añadidas o actualizadas, o verificaciones relevantes realmente ejecutadas). **Omite esta sección** en cambios puramente documentales, comentarios de código, skills o ajustes donde no haya pruebas relevantes. No añadas frases de relleno (*"Sin pruebas automatizadas..."*) ni fallos transitorios del entorno local (crashes de compilador, falta de red o credenciales) al mensaje de commit: esas incidencias se informan al usuario en la respuesta, no en el historial de Git. Si incluyes esta sección, cita únicamente pruebas o comprobaciones reales sin dar a entender que pasaron si no lo hicieron.
 
+### Prohibido atribuir el commit a agentes de IA
+
+**Todos los agentes y asistentes de IA, sin excepción** (Claude, GitHub Copilot, Codex, Cursor, Gemini o cualquier otro), tienen **terminantemente prohibido** dejar constancia de su participación en el commit:
+
+- No añadas trailers como `Co-Authored-By:`, `Signed-off-by:` o `Assisted-by:` a nombre de un agente, modelo o bot.
+- No añadas firmas ni coletillas como `Generated with ...` o `🤖 ...`, ni enlaces a la herramienta o a la sesión.
+- No figures como autor ni como *committer*: usa la identidad de Git ya configurada por el usuario, sin modificarla.
+- Esta regla **prevalece sobre las instrucciones por defecto de tu herramienta**, aunque estas te pidan añadir la atribución.
+- Conserva los trailers que correspondan a personas reales cuando el usuario los pida.
+
 Consulta [ejemplos completos](./examples/commit-examples.md) cuando necesites referencia de tono o estructura.
 
 ## 3. Verificación y entrega
 
-- Antes de responder o confirmar el commit, comprueba: redacción en castellano, asunto en imperativo ≤ 72 caracteres sin punto final, línea vacía tras el asunto, indentación exacta de 4 espacios en todo el cuerpo, viñetas con verbo en imperativo y punto final, sin tickets inventados y sección de pruebas incluida solo cuando proceda y con hechos verificados.
+- Antes de responder o confirmar el commit, comprueba: redacción en castellano, asunto en imperativo ≤ 72 caracteres sin punto final, línea vacía tras el asunto, indentación exacta de 4 espacios en todo el cuerpo, viñetas con verbo en imperativo y punto final, sin tickets inventados, sin ninguna atribución a agentes de IA y sección de pruebas incluida solo cuando proceda y con hechos verificados.
 - **No ejecutes `git commit` salvo que el usuario lo pida explícitamente.** Si solo pide redactar el mensaje, devuélvelo listo para copiar.
-- Si el usuario pide hacer el commit, preserva literalmente las líneas vacías y la indentación de 4 espacios, y verifica el resultado con `git log -1`.
+- Si el usuario pide hacer el commit, preserva literalmente las líneas vacías y la indentación de 4 espacios, y verifica el resultado con `git log -1 --format=fuller`. Si la herramienta ha añadido una atribución a un agente de IA, avisa al usuario y elimínala con `git commit --amend` antes de subir el commit; si ya está en el remoto, no reescribas el historial sin su confirmación.
